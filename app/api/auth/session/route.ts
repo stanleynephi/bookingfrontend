@@ -29,16 +29,8 @@ export async function GET(request: NextRequest) {
       )
     }
 
-    const sessionData = (await backendResponse.json()) as {
-      authenticated?: boolean
-      role?: unknown
-    }
-
     const response = NextResponse.json(
-      {
-        authenticated: sessionData.authenticated === true,
-        role: typeof sessionData.role === "string" ? sessionData.role : null,
-      },
+      { authenticated: true },
       { headers: { "cache-control": "no-store" } },
     )
 
